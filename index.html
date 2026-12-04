@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sala • Controle inteligente</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="protocol.js"></script>
+    <script defer src="serial.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="#">◈ sala<span>INTELIGENTE</span></a>
+      <nav>
+        <a href="#painel">▦ Visão geral</a
+        ><a href="#diagnostico">≋ Diagnóstico</a
+        ><a href="#ajuda">? Como conectar</a>
+      </nav>
+      <footer>ARDUINO UNO R3<br />HC-05 · SALA v1</footer>
+    </aside>
+    <main id="painel">
+      <header>
+        <div>
+          <small>CONTROLE DO AMBIENTE</small>
+          <h1>Sua sala, em sintonia.</h1>
+          <p>Monitore o ambiente e controle sua maquete em um só lugar.</p>
+        </div>
+        <span id="connection" class="badge">Desconectado</span>
+      </header>
+      <section class="connect">
+        <div>
+          <strong>Conecte sua sala</strong>
+          <p>Bluetooth clássico via porta serial · 9600 bit/s</p>
+        </div>
+        <div class="actions">
+          <button id="demo">Experimentar demonstração</button
+          ><button id="connect" class="primary">Conectar dispositivo</button
+          ><button id="disconnect" disabled>Desconectar</button>
+        </div>
+      </section>
+      <p id="notice" role="status" aria-live="polite">
+        Conecte o dispositivo para receber os estados reais.
+      </p>
+      <section class="metrics">
+        <article>
+          <small>PRESENÇA ESTIMADA</small>
+          <h2 id="presence">—</h2>
+          <p>PIR · Não confirma ocupação</p>
+        </article>
+        <article>
+          <small>LUZ AMBIENTE</small>
+          <h2 id="ambient">—</h2>
+          <p><span id="ldr">—</span> / 1023 · leitura LDR, não lux</p>
+        </article>
+        <article>
+          <small>SENSOR DE MOVIMENTO</small>
+          <h2 id="motion">—</h2>
+          <p id="ready">Aguardando dispositivo</p>
+        </article>
+      </section>
+      <section class="controls">
+        <article class="card">
+          <div class="cardhead">
+            <span class="icon">☼</span
+            ><span class="badge" id="output">Sem leitura</span>
+          </div>
+          <h2>Iluminação</h2>
+          <p>Deixe os sensores decidirem ou escolha o modo manual.</p>
+          <fieldset id="light">
+            <legend>Modo da luz</legend>
+            <button data-command="LIGHT,AUTO">Automático</button
+            ><button data-command="LIGHT,ON">Ligar</button
+            ><button data-command="LIGHT,OFF">Desligar</button>
+          </fieldset>
+          <div class="detail">Modo informado <strong id="mode">—</strong></div>
+          <p class="hint">
+            Em AUTO, a luz acende com presença estimada e ambiente escuro. Sem
+            comunicação por 10 s, o firmware retorna a AUTO.
+          </p>
+        </article>
+        <article class="card">
+          <div class="cardhead">
+            <span class="icon">▯</span
+            ><span class="badge" id="doorMotion">Sem leitura</span>
+          </div>
+          <h2>Porta da maquete</h2>
+          <p>Envie um alvo ao servo. Os botões locais têm prioridade.</p>
+          <div class="doorvisual">
+            <div id="doorleaf"></div>
+            <span id="target">Alvo desconhecido</span>
+          </div>
+          <div class="actions">
+            <button data-command="DOOR,OPEN" class="primary">Abrir porta</button
+            ><button data-command="DOOR,CLOSED">Fechar porta</button>
+          </div>
+          <div class="detail">
+            Ângulo comandado <strong id="angle">—</strong>
+          </div>
+          <p class="hint">
+            A posição física não é medida. O alvo e o ângulo representam apenas
+            comandos do firmware.
+          </p>
+        </article>
+      </section>
+      <section id="diagnostico" class="card">
+        <div class="cardhead">
+          <div>
+            <small>CONEXÃO E PROTOCOLO</small>
+            <h2>Diagnóstico da sessão</h2>
+          </div>
+          <button id="clear">Limpar registro</button>
+        </div>
+        <p id="last">Nenhuma resposta válida · atualização a cada 1 s</p>
+        <pre id="log" tabindex="0" aria-label="Registro de comunicação"></pre>
+      </section>
+      <section id="ajuda" class="card">
+        <h2>Da bancada para a tela</h2>
+        <ol>
+          <li>Pareie o HC-05 nas configurações Bluetooth do Windows.</li>
+          <li>
+            Abra esta página no Chrome de computador por localhost ou HTTPS.
+          </li>
+          <li>
+            Clique em Conectar e selecione a porta de saída SPP do HC-05. Feche
+            outros terminais que estejam usando a porta.
+          </li>
+          <li>
+            Aguarde PING e STATUS. Para testar por USB, desconecte o HC-05 de
+            D0/D1 e selecione o Uno.
+          </li>
+        </ol>
+        <p class="hint">
+          O controle exige um computador próximo ao dispositivo. A demonstração
+          não envia dados ao Arduino.
+        </p>
+      </section>
+      <footer>
+        Feito para sua maquete. Controle local independente do navegador.
+      </footer>
+    </main>
+  </body>
+</html>
